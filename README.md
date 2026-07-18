@@ -31,13 +31,6 @@ pip install -e ".[dev]"
 pytest
 ```
 
-## Publishing checklist (deferred follow-ups)
-
-- [ ] Move repository from git.emfour.net to GitHub (public release)
-- [ ] Configure PyPI Trusted Publishing (OIDC from GitHub Actions), enable 2FA, no long-lived tokens
-- [ ] Publish 1.0.0 to PyPI via a GitHub release (`.github/workflows/publish.yml`)
-- [ ] Switch TrakBridge core dependency from the internal git URL to `trakbridge-plugin-sdk==1.0.0` with `--hash` pinning
-
 ## License
 
 Apache-2.0
