@@ -892,6 +892,31 @@ class BaseOutputPlugin(PluginConfigMixin, ABC):
         """
         pass
 
+    async def start(self) -> None:
+        """
+        Optional lifecycle hook called once by the host when the stream starts,
+        before any handle_cot_message calls.
+
+        Override to open persistent resources (DB connections, sockets),
+        run one-time setup (schema creation), or launch background tasks
+        (batching/flush loops). Default is a no-op so simple output plugins
+        (fire-and-forget webhooks, stateless forwarders) need not implement it.
+
+        Must be idempotent — the host may call it more than once across
+        reconnect cycles.
+        """
+        return None
+
+    async def cleanup(self) -> None:
+        """
+        Optional lifecycle hook called once by the host when the stream stops.
+
+        Override to flush buffered state, close connections, and cancel
+        background tasks started in start(). Must not raise — log and swallow
+        errors so shutdown always completes. Default is a no-op.
+        """
+        return None
+
 
 class BaseInboundPlugin(PluginConfigMixin, ABC):
     """
