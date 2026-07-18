@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trakbridge-plugin-sdk"
-version = "1.0.0"
+version = "1.1.0"
 description = "SDK for building TrakBridge plugins: base classes, config field system, and runtime provider registry"
 readme = "README.md"
 license = { file = "LICENSE" }
